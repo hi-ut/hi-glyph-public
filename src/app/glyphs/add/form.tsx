@@ -13,7 +13,6 @@ interface Props {
   name: string;
   related?: string;
   data?: string;
-  refImgUrls?: string;
 }
 
 export default function AddGlyphForm({
@@ -21,7 +20,6 @@ export default function AddGlyphForm({
   name,
   related,
   data,
-  refImgUrls,
 }: Props) {
   data = data?.replaceAll(/\$/g, "\n");
   const [glyphData, setGlyphData] = useState(data);
@@ -32,68 +30,100 @@ export default function AddGlyphForm({
   }, [data]);
 
   return (
-    <div className="flex">
-      <div className="p-2 m-4 w-full max-w-md">
-        <form className="flex flex-col gap-4" action={addGlyph}>
-          <input type="hidden" name="type" value={type} />
+    <div className="p-6">
+      <form className="flex flex-col gap-5" action={addGlyph}>
+        <input type="hidden" name="type" value={type} />
 
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1">
+            字形名 <span className="text-slate-400 text-xs">Glyph Name</span>
+          </label>
           <Input
             type="text"
-            label="字形名"
-            labelPlacement="outside"
             name="name"
-            placeholder="字形名を入力してください"
+            placeholder="字形名を入力"
             defaultValue={name}
             isReadOnly={type === "edit"}
+            variant="bordered"
+            classNames={{
+              input: "text-slate-900",
+              inputWrapper: type === "edit" ? "bg-slate-50" : "",
+            }}
           />
+        </div>
 
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1">
+            関連漢字 <span className="text-slate-400 text-xs">Related Character</span>
+          </label>
           <Input
             type="text"
-            label="関連漢字"
-            labelPlacement="outside"
             name="related"
-            placeholder="関連漢字を入力してください"
+            placeholder="関連漢字を入力"
             defaultValue={related}
+            variant="bordered"
+            classNames={{
+              input: "text-slate-900",
+            }}
           />
+        </div>
 
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1">
+            KAGEデータ <span className="text-slate-400 text-xs">KAGE Data</span>
+          </label>
           <Textarea
             name="glyphData"
             id="glyphData"
-            label="KAGEデータ"
-            labelPlacement="outside"
-            placeholder="KAGEデータを入力してください"
+            placeholder="KAGEデータを入力"
             value={glyphData}
             onChange={(e) => {
               setGlyphData(e.target.value);
             }}
+            variant="bordered"
+            minRows={4}
+            classNames={{
+              input: "text-slate-900 font-mono text-sm",
+            }}
           />
+        </div>
 
+        <div className="flex items-center justify-between py-2 px-3 bg-slate-50 rounded-lg">
+          <div>
+            <p className="text-sm font-medium text-slate-700">
+              公開設定 <span className="text-slate-400 text-xs">Visibility</span>
+            </p>
+            <p className="text-xs text-slate-500">
+              {publicAccess ? "この字形は公開されます" : "この字形は非公開です"}
+            </p>
+          </div>
+          <input type="hidden" name="publicAccess" value={publicAccess ? "on" : "off"} />
           <Switch
-            name="publicAccess"
             id="publicAccess"
             isSelected={publicAccess}
             onValueChange={setPublicAccess}
+            color="success"
+          />
+        </div>
+
+        <div className="flex gap-3 pt-2">
+          <Button
+            color="primary"
+            type="submit"
+            className="flex-1 bg-blue-600 hover:bg-blue-700"
           >
-            公開
-          </Switch>
-
-          <div className="flex justify-center gap-8">
-            <Button color="primary" type="submit" className="w-24">
-              {type === "create" ? "作成" : "更新"}
-            </Button>
-            <Button
-              color="default"
-              as={Link}
-              href={`/glyphs/${name}`}
-              className="w-24"
-            >
-              キャンセル
-            </Button>
-          </div>
-        </form>
-      </div>
-
-      <div></div>
+            作成
+          </Button>
+          <Button
+            variant="bordered"
+            as={Link}
+            href="/glyphs"
+            className="flex-1 border-slate-300 text-slate-700 hover:bg-slate-50"
+          >
+            キャンセル
+          </Button>
+        </div>
+      </form>
     </div>
   );
 }

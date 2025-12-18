@@ -7,6 +7,8 @@ import CommonNavBar from "@/components/nav-bar";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth-option";
 import Container from "@/components/container";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Hi Glyph",
@@ -19,19 +21,24 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const session = await getServerSession(authOptions);
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="ja" data-theme="corporate">
+    <html lang={locale} data-theme="corporate">
       <body>
-        <Providers
-          className="flex flex-col justify-between min-h-screen"
-          session={session}
-        >
-          <Container>
-            <CommonNavBar />
-            {children}
-          </Container>
-          <Footer />
-        </Providers>
+        <NextIntlClientProvider messages={messages}>
+          <Providers
+            className="flex flex-col justify-between min-h-screen"
+            session={session}
+          >
+            <Container>
+              <CommonNavBar />
+              {children}
+            </Container>
+            <Footer />
+          </Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

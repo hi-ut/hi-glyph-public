@@ -3,7 +3,8 @@ import { prisma } from "@/lib/db/prisma";
 import { getServerSession } from "next-auth";
 import dynamic from "next/dynamic";
 import { redirect } from "next/navigation";
-// import EditorComp from "./EditorComp";
+import Link from "next/link";
+import { PageContainer, PageHeader } from "@/components/ui";
 
 const EditorComp = dynamic(() => import("./EditorComp"), { ssr: false });
 
@@ -31,12 +32,33 @@ async function glyphModifyPage({ params }: { params: { glyphName: string } }) {
   }
 
   return (
-    <EditorComp
-      name={glyphData.name as string}
-      related={glyphData.related as string}
-      data={glyphData.data as string}
-      publicAccess={glyphData.publicAccess}
-    />
+    <PageContainer size="full">
+      {/* Breadcrumb */}
+      <div className="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <Link href="/glyphs" className="hover:text-slate-700 transition-colors">
+          字形一覧
+        </Link>
+        <span>/</span>
+        <Link href={`/glyphs/${glyphName}`} className="hover:text-slate-700 transition-colors">
+          {glyphName}
+        </Link>
+        <span>/</span>
+        <span className="text-slate-900">編集</span>
+      </div>
+
+      <PageHeader
+        title="字形を編集"
+        titleEn="Edit Glyph"
+        description={`${glyphName} の字形データを編集します`}
+      />
+
+      <EditorComp
+        name={glyphData.name as string}
+        related={glyphData.related as string}
+        data={glyphData.data as string}
+        publicAccess={glyphData.publicAccess}
+      />
+    </PageContainer>
   );
 }
 

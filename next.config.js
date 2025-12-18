@@ -2,14 +2,18 @@
 const dns = require("dns");
 dns.setDefaultResultOrder("ipv4first");
 
+const createNextIntlPlugin = require("next-intl/plugin");
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
-    serverActions: true,
+    serverActions: {},
   },
   compiler: {
     removeConsole: true,
   },
+  transpilePackages: ["kage-editor-comp"],
 };
 
-module.exports = nextConfig;
+module.exports = withNextIntl(nextConfig);

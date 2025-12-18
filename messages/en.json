@@ -1,0 +1,149 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "comingSoon": "Coming Soon",
+    "language": "Language"
+  },
+  "nav": {
+    "home": "Home",
+    "characters": "Characters",
+    "glyphs": "Glyphs",
+    "admin": "Admin",
+    "register": "Sign Up",
+    "login": "Login",
+    "logout": "Logout",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "tagline": "Glyph Platform"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "register": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name"
+  },
+  "user": {
+    "menu": "User menu",
+    "loggedIn": "Logged in",
+    "profile": "Profile",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
+  },
+  "home": {
+    "badge": "Open Source Glyph Platform",
+    "subtitle": "A platform for creating, managing, and sharing Chinese character glyphs",
+    "viewGlyphs": "View Glyphs",
+    "createNew": "Create New",
+    "stats": {
+      "title": "Platform Statistics",
+      "characters": "Characters",
+      "glyphs": "Glyphs",
+      "users": "Users"
+    },
+    "features": {
+      "title": "Key Features",
+      "editor": {
+        "title": "Glyph Editor",
+        "description": "Intuitive glyph editing tool powered by KAGE engine"
+      },
+      "search": {
+        "title": "Search & Browse",
+        "description": "Quick search by related characters or glyph names"
+      },
+      "share": {
+        "title": "Share & Manage",
+        "description": "Manage your glyphs with public or private visibility"
+      }
+    }
+  },
+  "admin": {
+    "title": "Admin Panel",
+    "subtitle": "Manage your site",
+    "nav": {
+      "dashboard": "Dashboard",
+      "glyphs": "Glyphs",
+      "users": "Users",
+      "settings": "Settings"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome to Hi Glyph Admin Panel",
+      "totalGlyphs": "Total Glyphs",
+      "totalUsers": "Total Users",
+      "quickActions": "Quick Actions",
+      "importGlyphs": "Import Glyphs",
+      "exportGlyphs": "Export Glyphs",
+      "manageUsers": "Manage Users",
+      "siteSettings": "Site Settings"
+    },
+    "glyphs": {
+      "title": "Glyphs Management",
+      "subtitle": "Import, export, and manage glyph data",
+      "totalInDatabase": "Total Glyphs in Database",
+      "import": {
+        "title": "Import Glyphs",
+        "description": "Upload glyph data from CSV or TSV files",
+        "uploadTitle": "Upload TSV File",
+        "uploadDescription": "Select a TSV file containing glyph data to import",
+        "warning": "Only works on self-hosted servers. May not work with Vercel or Netlify.",
+        "uploadedFiles": "Uploaded Files",
+        "uploadedFilesDescription": "Previously uploaded files available for import",
+        "fileName": "File Name",
+        "uploadDate": "Upload Date",
+        "noFiles": "No files uploaded yet"
+      },
+      "export": {
+        "title": "Export Glyphs",
+        "description": "Download glyph data in various formats",
+        "recordsToExport": "Records to Export",
+        "tsv": "TSV",
+        "tsvDescription": "Tab-separated values",
+        "csv": "CSV",
+        "csvDescription": "Comma-separated values",
+        "excel": "Excel",
+        "excelDescription": "Microsoft Excel format",
+        "downloadTsv": "Download TSV",
+        "downloadCsv": "Download CSV",
+        "notAvailable": "Not Available"
+      },
+      "drop": {
+        "title": "Drop All Glyphs",
+        "description": "Permanently delete all glyph data from the database",
+        "dangerZone": "Danger Zone",
+        "warning": "This action will permanently delete all {count} glyph records from the database. This action cannot be undone.",
+        "confirmTitle": "Are you sure you want to proceed?",
+        "confirmYes": "Yes, Delete All",
+        "confirmNo": "Cancel"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "subtitle": "View and manage registered users",
+      "totalUsers": "Total Users",
+      "admins": "Admins",
+      "regularUsers": "Regular Users"
+    },
+    "site": {
+      "title": "Site Settings",
+      "subtitle": "Configure your site preferences",
+      "underDevelopment": "Under Development",
+      "underDevelopmentDescription": "Site settings are currently being developed. Check back soon for updates.",
+      "general": "General",
+      "generalDescription": "Basic site configuration",
+      "appearance": "Appearance",
+      "appearanceDescription": "Theme and display settings",
+      "security": "Security",
+      "securityDescription": "Authentication and permissions"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAGE Editor</title>
+  <link rel="stylesheet" href="/kage-editor.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #64748b;
+    }
+    #editor-root {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">エディタを読み込み中...</div>
+  <div id="editor-root"></div>
+
+  <!-- Import maps for dependencies -->
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.2.0",
+      "react-dom": "https://esm.sh/react-dom@18.2.0",
+      "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+      "kage-editor-comp": "https://esm.sh/kage-editor-comp@0.1.0?external=react,react-dom"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import React from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { KageEditor } from 'kage-editor-comp';
+
+    // Wait for parent to send initialization data
+    let editorData = null;
+    let editorInitialized = false;
+
+    window.addEventListener('message', (event) => {
+      if (event.data?.type === 'kage-editor-init' && !editorInitialized) {
+        editorData = event.data;
+        editorInitialized = true;
+        initEditor();
+      }
+    });
+
+    function initEditor() {
+      if (!editorData) return;
+
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('editor-root').style.display = 'block';
+
+      // Set localStorage for the editor
+      localStorage.setItem('kage-editor-data', editorData.data);
+
+      const handleSubmit = (data) => {
+        window.parent.postMessage({ type: 'kage-editor-submit', data }, '*');
+      };
+
+      const root = createRoot(document.getElementById('editor-root'));
+      root.render(
+        React.createElement(KageEditor, {
+          host: 'https://asia-northeast1-ku6goma.cloudfunctions.net/gwproxy',
+          lang: 'ja',
+          name: editorData.name,
+          data: editorData.data,
+          onSubmit: handleSubmit
+        })
+      );
+    }
+
+    // Notify parent that iframe is ready
+    window.parent.postMessage({ type: 'kage-editor-loaded' }, '*');
+  </script>
+</body>
+</html>

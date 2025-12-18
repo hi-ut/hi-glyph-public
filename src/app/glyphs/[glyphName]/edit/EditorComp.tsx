@@ -1,7 +1,7 @@
 "use client";
 import GlyphForm from "@/components/GlyphForm";
-import { useEffect, useState } from "react";
-import {KageEditor} from "kage-editor-comp";
+import GlyphEditorLayout from "@/components/GlyphEditorLayout";
+import { useState } from "react";
 
 function EditorComp({
   name,
@@ -16,17 +16,9 @@ function EditorComp({
 }) {
   const [glyphData, setGlyphData] = useState(data);
 
-  function hanldSubmit(data: string) {
-    setGlyphData(data);
-  }
-
-  useEffect(() => {
-    localStorage.setItem("kage-editor-data", data);
-  },[data]);
-
   return (
-    <div>
-      <div className="flex ">
+    <GlyphEditorLayout
+      formSection={
         <GlyphForm
           type="edit"
           name={name}
@@ -34,17 +26,13 @@ function EditorComp({
           data={glyphData}
           publicAccess={publicAccess}
         />
-        <KageEditor
-          // host="http://localhost:3000/api"
-          host="https://asia-northeast1-ku6goma.cloudfunctions.net/gwproxy"
-          lang="ja"
-          name={name}
-          data={data}
-          onSubmit={hanldSubmit}
-        />
-      </div>
-    </div>
+      }
+      name={name}
+      data={data}
+      onEditorSubmit={setGlyphData}
+      formIcon="編"
+    />
   );
 }
 
-export default EditorComp
+export default EditorComp;

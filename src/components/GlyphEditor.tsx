@@ -1,8 +1,13 @@
 "use client";
 
 import GlyphForm from "@/components/GlyphForm";
-import { KageEditor } from "kage-editor-comp";
+import dynamic from "next/dynamic";
 import React, { useState } from "react";
+
+const KageEditor = dynamic(
+  () => import("kage-editor-comp").then((mod) => mod.KageEditor),
+  { ssr: false }
+);
 
 type Props = {
   type: "create" | "edit";

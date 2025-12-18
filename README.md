@@ -1,4 +1,4 @@
-オープンソース漢字字形管理システムhi-glyph
+# Hi Glyph - オープンソース漢字字形管理システム
 
 ## 注意
 
@@ -8,44 +8,43 @@
 
 ## 開発
 
-### ライブラリーのインストール
+### ライブラリのインストール
 
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
 ```
 
-### 環境関数の設定
+### 環境変数の設定
 
-[例示ファイル](./.env.example)の`.env.example`を`.env`にコピーして、内容を記入
-
-DB接続関係は[Prisma](https://www.prisma.io/)のドキュメントに参考
+[.env.example](./.env.example) を `.env` にコピーして、内容を記入してください。
 
 ```bash
-npx prisma db push
+cp .env.example .env
 ```
 
-### 開発サーバの起動
+データベースの設定については [Prisma](https://www.prisma.io/) のドキュメントを参照してください。
+
+```bash
+npx prisma migrate dev
+```
+
+### 開発サーバーの起動
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-ブラウザで[http://localhost:3000](http://localhost:3000)を開くとサイトを閲覧できる。
+ブラウザで [http://localhost:3000](http://localhost:3000) を開くとサイトを閲覧できます。
 
 ## デプロイ
 
-セルフホストはpm2との併用がおすすめです。詳細はこのうち更新いたします。
+セルフホストの場合は PM2 との併用がおすすめです。
 
-現在では[Vercel Platform](https://vercel.com/)のみテストしております。
-Netlifyでも大丈夫のはずです。
+現在は [Vercel Platform](https://vercel.com/) でテスト済みです。Netlify でも動作するはずです。
+
+## ドキュメント
+
+詳細なドキュメントは [docs/](./docs/) を参照してください。
 
 ## ライセンス
 

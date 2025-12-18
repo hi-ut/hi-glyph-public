@@ -1,25 +1,5 @@
-.netlify/
-
-prisma/dev.db
-.env
-# yarn v3
-/.yarn
-.yarnrc.yml
-
-
-# images
-/public/images/gyokuhentaizen/*
-/public/images/wakunnoshiori/*
-
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
 
 # next.js
 /.next/
@@ -28,29 +8,48 @@ prisma/dev.db
 # production
 /build
 
+# env files
+.env
+.env*.local
+
+# database (local dev)
+prisma/dev.db
+prisma/dev.db-journal
+
+# lock files (using npm)
+pnpm-lock.yaml
+yarn.lock
+
+# package managers
+/.pnp
+.pnp.js
+/.yarn
+.yarnrc.yml
+.npmrc
+
+# testing
+/coverage
+
 # misc
 .DS_Store
 *.pem
 
-# debug
+# debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
-.env*.local
-
-# vercel
-.vercel
-
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
-# Local Netlify folder
+# deploy platforms
+.vercel
 .netlify
 
-.vercel
+# images (large files)
+/public/images/gyokuhentaizen/*
+/public/images/wakunnoshiori/*
 
-node_modules
+# uploads
+/public/uploads/*

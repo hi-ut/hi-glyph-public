@@ -2,6 +2,7 @@ import Results from "@/app/glyphs/results";
 import { authOptions } from "@/lib/auth-option";
 import { prisma } from "@/lib/db/prisma";
 import { getServerSession } from "next-auth";
+import { PageContainer, PageHeader } from "@/components/ui";
 
 interface SearchParams {
   name?: string;
@@ -9,10 +10,10 @@ interface SearchParams {
   term?: string;
 }
 
-async function glyphsHome({ searchParams }: { searchParams: SearchParams }) {
+async function GlyphsHome({ searchParams }: { searchParams: SearchParams }) {
   const { name, related } = searchParams;
 
-  const advancedRoles = ["ADMIN", "ADVANCED_USER",];
+  const advancedRoles = ["ADMIN", "ADVANCED_USER"];
   const session = await getServerSession(authOptions);
   const userRole = session?.user?.role;
   const showAll = userRole !== undefined && advancedRoles.includes(userRole);
@@ -36,15 +37,19 @@ async function glyphsHome({ searchParams }: { searchParams: SearchParams }) {
       },
     },
   });
-  console.log(results);
-  // export type GlyphData= typeof results[0];
 
   return (
-    <div>
+    <PageContainer size="lg">
+      <PageHeader
+        title="字形一覧"
+        titleEn="Glyphs"
+        description="登録されている字形データを検索・閲覧できます"
+      />
+
       {/* @ts-ignore */}
       <Results glyphs={results} />
-    </div>
+    </PageContainer>
   );
 }
 
-export default glyphsHome;
+export default GlyphsHome;

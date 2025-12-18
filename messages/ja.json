@@ -1,0 +1,149 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集",
+    "create": "作成",
+    "back": "戻る",
+    "yes": "はい",
+    "no": "いいえ",
+    "comingSoon": "近日公開",
+    "language": "言語"
+  },
+  "nav": {
+    "home": "ホーム",
+    "characters": "関連漢字",
+    "glyphs": "字形一覧",
+    "admin": "管理",
+    "register": "新規登録",
+    "login": "ログイン",
+    "logout": "ログアウト",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "tagline": "字形プラットフォーム"
+  },
+  "auth": {
+    "login": "ログイン",
+    "logout": "ログアウト",
+    "register": "新規登録",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "name": "名前"
+  },
+  "user": {
+    "menu": "ユーザーメニュー",
+    "loggedIn": "ログイン中",
+    "profile": "プロフィール",
+    "dashboard": "ダッシュボード",
+    "logout": "ログアウト"
+  },
+  "home": {
+    "badge": "オープンソース字形プラットフォーム",
+    "subtitle": "漢字字形の作成・管理・共有プラットフォーム",
+    "viewGlyphs": "字形を見る",
+    "createNew": "新規作成",
+    "stats": {
+      "title": "プラットフォーム統計",
+      "characters": "関連漢字",
+      "glyphs": "字形データ",
+      "users": "登録ユーザー"
+    },
+    "features": {
+      "title": "主な機能",
+      "editor": {
+        "title": "字形エディタ",
+        "description": "KAGEエンジンを使用した直感的な字形編集ツール"
+      },
+      "search": {
+        "title": "検索・閲覧",
+        "description": "関連漢字や字形名で素早く検索"
+      },
+      "share": {
+        "title": "共有・管理",
+        "description": "作成した字形を公開・非公開で管理"
+      }
+    }
+  },
+  "admin": {
+    "title": "管理パネル",
+    "subtitle": "サイトを管理",
+    "nav": {
+      "dashboard": "ダッシュボード",
+      "glyphs": "グリフ",
+      "users": "ユーザー",
+      "settings": "設定"
+    },
+    "dashboard": {
+      "title": "ダッシュボード",
+      "welcome": "Hi Glyph管理パネルへようこそ",
+      "totalGlyphs": "総グリフ数",
+      "totalUsers": "総ユーザー数",
+      "quickActions": "クイックアクション",
+      "importGlyphs": "グリフをインポート",
+      "exportGlyphs": "グリフをエクスポート",
+      "manageUsers": "ユーザー管理",
+      "siteSettings": "サイト設定"
+    },
+    "glyphs": {
+      "title": "グリフ管理",
+      "subtitle": "グリフデータのインポート、エクスポート、管理",
+      "totalInDatabase": "データベース内の総グリフ数",
+      "import": {
+        "title": "グリフをインポート",
+        "description": "CSVまたはTSVファイルからグリフデータをアップロード",
+        "uploadTitle": "TSVファイルをアップロード",
+        "uploadDescription": "インポートするグリフデータを含むTSVファイルを選択してください",
+        "warning": "セルフホストサーバーでのみ動作します。VercelやNetlifyでは動作しない場合があります。",
+        "uploadedFiles": "アップロード済みファイル",
+        "uploadedFilesDescription": "インポート可能な以前アップロードされたファイル",
+        "fileName": "ファイル名",
+        "uploadDate": "アップロード日",
+        "noFiles": "ファイルはまだアップロードされていません"
+      },
+      "export": {
+        "title": "グリフをエクスポート",
+        "description": "様々な形式でグリフデータをダウンロード",
+        "recordsToExport": "エクスポートするレコード数",
+        "tsv": "TSV",
+        "tsvDescription": "タブ区切り値",
+        "csv": "CSV",
+        "csvDescription": "カンマ区切り値",
+        "excel": "Excel",
+        "excelDescription": "Microsoft Excel形式",
+        "downloadTsv": "TSVをダウンロード",
+        "downloadCsv": "CSVをダウンロード",
+        "notAvailable": "利用不可"
+      },
+      "drop": {
+        "title": "全グリフを削除",
+        "description": "データベースから全グリフデータを完全に削除",
+        "dangerZone": "危険ゾーン",
+        "warning": "この操作はデータベースから {count} 件のグリフレコードを完全に削除します。この操作は元に戻せません。",
+        "confirmTitle": "本当に続行しますか？",
+        "confirmYes": "はい、全て削除",
+        "confirmNo": "キャンセル"
+      }
+    },
+    "users": {
+      "title": "ユーザー管理",
+      "subtitle": "登録ユーザーの表示と管理",
+      "totalUsers": "総ユーザー数",
+      "admins": "管理者",
+      "regularUsers": "一般ユーザー"
+    },
+    "site": {
+      "title": "サイト設定",
+      "subtitle": "サイトの設定をカスタマイズ",
+      "underDevelopment": "開発中",
+      "underDevelopmentDescription": "サイト設定は現在開発中です。更新をお待ちください。",
+      "general": "一般",
+      "generalDescription": "基本的なサイト設定",
+      "appearance": "外観",
+      "appearanceDescription": "テーマと表示設定",
+      "security": "セキュリティ",
+      "securityDescription": "認証と権限"
+    }
+  }
+}
